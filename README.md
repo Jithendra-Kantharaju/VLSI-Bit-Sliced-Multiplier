@@ -53,6 +53,5 @@ This project involves the full custom VLSI design of an **8x8 Array Multiplier**
 ## 📂 Repository Structure
 ```text
 ├── assets/              # Layout screenshots and simulation waveforms
-├── docs/                # Design reports and project specifications
 ├── src/                 # Cadence OpenAccess database libraries (compressed)
 └── README.md            # Project documentation
