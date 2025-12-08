@@ -7,7 +7,7 @@
 ## 📌 Project Overview
 This project involves the full custom VLSI design of an **8x8 Array Multiplier** implemented in the AMI 0.5µm CMOS process. [cite_start]The design features a high-performance bit-sliced architecture using **Carry Save Adders (CSA)** to minimize critical path delay. [cite_start]The final core is integrated into a standard MOSIS TinyChip Padframe for fabrication readiness[cite: 2063].
 
-* **Course:** CDA 4213/CIS 6930 CMOS VLSI Design
+* **Course:** CDA 4213/CIS 6930 CMOS-VLSI Design
 * **Technology:** AMI 0.5µm (C5N)
 * [cite_start]**Design Effort:** ~30 Hours 
 
