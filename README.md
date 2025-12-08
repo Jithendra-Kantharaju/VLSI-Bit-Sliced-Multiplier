@@ -1,47 +1,58 @@
 # 8-bit Serial/Parallel Array Multiplier (ASIC Design)
 
-![Status](https://img.shields.io/badge/Status-In%20Progress-yellow)
-![Tools](https://img.shields.io/badge/Tools-Cadence%20Virtuoso%20%7C%20Spectre%20%7C%20Calibre-blue)
-![Process](https://img.shields.io/badge/Process-AMI%200.5%C2%B5m%20(C5N)-green)
+![Status](https://img.shields.io/badge/Status-Prototype_Verified-blue)
+![Process](https://img.shields.io/badge/Process-AMI_0.5µm_CMOS-green)
+![Tools](https://img.shields.io/badge/Tools-Cadence_Virtuoso_%7C_Spectre-orange)
 
 ## 📌 Project Overview
-This project involves the custom VLSI design and layout of an **8x8 Array Multiplier** implemented in the AMI 0.5µm CMOS process. [cite_start]The design features a bit-sliced architecture using **Carry Save Adders (CSA)** for efficient partial product reduction and includes a full **Padframe** integration for chip fabrication readiness.
+This project involves the full custom VLSI design of an **8x8 Array Multiplier** implemented in the AMI 0.5µm CMOS process. [cite_start]The design features a high-performance bit-sliced architecture using **Carry Save Adders (CSA)** to minimize critical path delay. [cite_start]The final core is integrated into a standard MOSIS TinyChip Padframe for fabrication readiness[cite: 2063].
 
-[cite_start]The system uses **Serial-In Parallel-Out (SIPO)** registers for inputs and **Parallel-In Serial-Out (PISO)** registers for outputs to minimize pin count, adhering to the "TinyChip" pad constraints [cite: 3909-3910].
+* **Course:** CDA 4213/CIS 6930 CMOS VLSI Design
+* **Technology:** AMI 0.5µm (C5N)
+* [cite_start]**Design Effort:** ~30 Hours 
 
 ## 🚀 Key Features
-* **Architecture:** Array Multiplier using Carry Save Adders (CSA) logic to forward carries diagonally.
-* [cite_start]**Input Stage:** Two 8-bit Shift Registers (SIPO) to load `X` and `Y` operands serially.
-* [cite_start]**Output Stage:** 16-bit Shift Register (PISO) with selector logic to serialize the parallel product.
-* **Custom Cells:**
-    * [cite_start]Full Adder & Full Adder with AND Gate (Bit-slices) [cite: 3571-3572].
-    * [cite_start]D-Flip Flops & 2:1 Multiplexers[cite: 3574].
-    * High-drive buffers for clock distribution.
-* **Integration:** Fully integrated into the MOSIS TinyChip Padframe with ESD protection.
-
-## 🛠️ Technology & Tools
-* [cite_start]**Layout & Schematic:** Cadence Virtuoso Layout Suite L/XL[cite: 3595].
-* [cite_start]**Simulation:** Cadence Spectre (Transient Analysis)[cite: 3926].
-* [cite_start]**Verification:** Mentor Graphics Calibre (DRC/LVS/PEX)[cite: 3955].
-* **Process Node:** AMI C5N (0.5µm).
+* [cite_start]**Bit-Sliced Architecture:** Utilizes a modular design with repeating Full Adder and AND-gate bit slices for scalability[cite: 3726].
+* [cite_start]**Carry Save Logic:** Implements Carry Save Adders (CSA) to forward carries diagonally to the next row, significantly reducing propagation delay compared to ripple carry designs.
+* **optimized I/O:**
+    * [cite_start]**Input:** Two **8-bit Serial-In Parallel-Out (SIPO)** shift registers load operands `A` and `B` serially over 8 clock cycles[cite: 4066].
+    * [cite_start]**Output:** A **16-bit Parallel-In Serial-Out (PISO)** shift register uses 2:1 MUX logic to serialize the final product for readout[cite: 4067].
+* [cite_start]**Padframe Integration:** Fully integrated layout with VDD, GND, Clock, and I/O pads protected by ESD structures[cite: 2064].
 
 ## 📸 Design Gallery
 
-### 1. Core Layout
-*Custom layout of the 8x8 multiplier core featuring the repeating bit-sliced array.*
-![Core Layout](assets/8x8_layout.jpg)
-
-### 2. Full Chip Integration
-*Final ASIC layout integrated with the Padframe, including VDD, GND, and I/O pads.*
+### 1. Full Chip Layout (Padframe Integration)
+*Final ASIC layout showing the core multiplier connected to the I/O padframe.*
 ![Padframe Layout](assets/8x8_padframe.jpg)
 
-### 3. Simulation Results (Transient Analysis)
-*Waveform verification of the 8-bit input registers and Full Adder logic.*
-> *Note: Detailed simulation waveforms available in the design report.*
+### 2. Multiplier Core Layout
+*The dense 8x8 multiplier array surrounded by shift register control logic.*
+![Core Layout](assets/8x8_layout.jpg)
+
+### 3. Bit-Slice Components
+*Custom layouts for the fundamental building blocks.*
+<p float="left">
+  <img src="assets/Full_Adder_with_AND_Gate.jpg" width="30%" />
+  <img src="assets/Full_Adder.jpg" width="30%" /> 
+  <img src="assets/And_Gate.jpg" width="30%" />
+</p>
+<p float="left">
+  <img src="assets/2-input_MUX.jpg" width="30%" />
+  <img src="assets/8-bit_Shift_Register.jpg" width="60%" />
+</p>
+
+## 🛠️ Components Designed
+| Component | Type | Description |
+|-----------|------|-------------|
+| **Full Adder** | Custom Cell | [cite_start]28-transistor CMOS mirror adder implementation[cite: 3728]. |
+| **Full Adder w/ AND** | Bit-Slice | [cite_start]Core arithmetic unit for the array multiplier[cite: 3729]. |
+| **2:1 MUX** | Custom Cell | [cite_start]Transmission gate-based multiplexer for output serialization[cite: 3731]. |
+| **8-bit Register** | Macro Block | [cite_start]SIPO register constructed from cascaded D-Flip Flops[cite: 3732]. |
+| **16-bit Register** | Macro Block | [cite_start]PISO register for capturing the 16-bit product[cite: 3733]. |
 
 ## 📂 Repository Structure
 ```text
-├── assets/              # Layout screenshots and diagrams
+├── assets/              # Layout screenshots and simulation waveforms
 ├── docs/                # Design reports and project specifications
 ├── src/                 # Cadence OpenAccess database libraries (compressed)
 └── README.md            # Project documentation
